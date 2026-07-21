@@ -32,6 +32,7 @@ brew "eza"                       # Modern ls replacement
 brew "tldr"                      # Simplified man pages
 brew "jq"                        # JSON processor
 brew "direnv"                    # Per-directory environment variables
+brew "tree-sitter-cli"           # Tree-sitter CLI (compiles nvim-treesitter parsers)
 
 # ============================================
 # Containers
