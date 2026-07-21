@@ -37,11 +37,12 @@ else
 fi
 
 # 3. Clone zsh plugins that aren't Homebrew packages
-FZF_TAB_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
+FZF_TAB_DIR="$HOME/.zsh/plugins/fzf-tab"
 if [ -d "$FZF_TAB_DIR" ]; then
   echo "✓ fzf-tab already present."
 else
   echo "→ Cloning fzf-tab..."
+  mkdir -p "$(dirname "$FZF_TAB_DIR")"
   git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
 fi
 

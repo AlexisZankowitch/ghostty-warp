@@ -52,6 +52,5 @@ cask "font-fira-code-nerd-font"
 # Notes
 # ============================================
 # - Bun: Install separately from https://bun.sh
-# - Oh My Zsh: Install with official script
 # - Ghostty: Install from https://ghostty.org
 # - Nerd Fonts: Uncomment font lines above or install manually
