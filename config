@@ -4,7 +4,12 @@
 theme = Atom
 
 # Font
-font-family = "Fira Code"
+# Family name must match the installed Nerd Font build ("Fira Code" alone
+# doesn't resolve and falls back to the bundled JetBrains Mono).
+# "Ret" = Fira Code's Retina weight (450), slightly bolder than Regular —
+# closer to how macOS apps like Safari render text.
+font-family = "FiraCode Nerd Font Mono"
+font-style = "Ret"
 font-size = 12
 font-feature = +calt,+liga,+dlig,+ss01,+ss02,+ss03,+ss04,+ss05
 
