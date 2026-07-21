@@ -34,6 +34,14 @@ brew "jq"                        # JSON processor
 brew "direnv"                    # Per-directory environment variables
 
 # ============================================
+# Containers
+# ============================================
+
+brew "colima"                    # Container runtime (Docker daemon on macOS, no Desktop)
+brew "docker"                    # Docker CLI (talks to the colima daemon)
+brew "docker-compose"            # Multi-container orchestration (compose plugin)
+
+# ============================================
 # macOS-specific
 # ============================================
 
