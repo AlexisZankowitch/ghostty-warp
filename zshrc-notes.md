@@ -1,31 +1,26 @@
-# zshrc additions for this setup
+# zsh configuration
 
-Add the following to `~/.zshrc` to enable the shell tooling installed via `Brewfile`. Nothing here is Ghostty-specific; it just wires up the helpers.
+The zsh config is now tracked in this repo and symlinked into place, so it
+syncs across machines automatically.
+
+## How it works
+- `zshrc` (in this repo) is the **portable** config — oh-my-zsh, completions,
+  fzf, zsh plugins, zoxide/atuin/starship/direnv, `~/.local/bin`. It is
+  symlinked to `~/.zshrc`.
+- `~/.zshrc.local` holds **machine-specific** settings (extra PATHs, tool
+  hooks, secrets). It is sourced at the end of `zshrc` and is **not tracked**
+  (see `.gitignore`).
+
+## New machine
+Run the bootstrap script — it symlinks `~/.zshrc`, seeds `~/.zshrc.local`, and
+installs the Brewfile tooling:
 
 ```zsh
-# ensure completion system is loaded (if your framework doesn't already)
-autoload -U compinit && compinit
-
-# fzf completion and keybindings
-[ -f /opt/homebrew/opt/fzf/shell/completion.zsh ] && source /opt/homebrew/opt/fzf/shell/completion.zsh
-[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ] && source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
-
-# zsh plugins
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# navigation/history helpers
-eval "$(zoxide init zsh)"
-eval "$(atuin init zsh)"
-
-# prompt
-eval "$(starship init zsh)"
-
-# per-directory environment (loads .envrc when you cd in)
-eval "$(direnv hook zsh)"
+~/.config/ghostty/install.sh
 ```
 
-You can remove any lines you don’t want; this is the minimal wiring for the packages in the Brewfile.
+It backs up any existing `~/.zshrc` first and is safe to re-run.
 
-Completion note:
-- `compinit` is required for zoxide (`z`) completion; many zsh setups run it by default, but if not, the line above enables it.
+## Adding tools
+- Shared/portable → edit `zshrc` in this repo (and add the package to `Brewfile`).
+- Only-on-this-machine → edit `~/.zshrc.local`.

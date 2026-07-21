@@ -10,10 +10,12 @@ What’s included:
 
 ## Setup
 1) install ghostty [macos installation](https://ghostty.org/docs/install/binary#macos)
-2) clone the repo into your congif `git clone git@github.com:AlexisZankowitch/ghostty-warp.git ~/.config/ghostty`
-3) Install shell tools (optional but expected):  
-   `brew bundle --file=Brewfile`
+2) clone the repo into your config `git clone git@github.com:AlexisZankowitch/ghostty-warp.git ~/.config/ghostty`
+3) Run the bootstrap script (symlinks `~/.zshrc`, seeds `~/.zshrc.local`, installs Brewfile tooling):  
+   `~/.config/ghostty/install.sh`
 4) Start Ghostty from your application
+
+The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before linking.
 
 ## Brewfile contents
 - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions): Fish-like autosuggestions in zsh as you type.
