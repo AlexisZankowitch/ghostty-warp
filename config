@@ -1,7 +1,7 @@
-# Ghostty config: Catppuccin Mocha + Fira Code
+# Ghostty config: Fira Code (Retina weight) + Catppuccin auto light/dark
 
-# Theme
-theme = Atom
+# Theme — follows macOS appearance (themes are colors only, font stays the same)
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
 
 # Font
 # Family name must match the installed Nerd Font build ("Fira Code" alone
@@ -23,7 +23,6 @@ split-inherit-working-directory = true
 cursor-style = bar
 cursor-opacity = 1.0
 minimum-contrast = 1.1
-selection-background = #3c4048
 macos-option-as-alt = true
 
 # Keybindings
