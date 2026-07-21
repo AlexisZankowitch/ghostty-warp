@@ -36,7 +36,16 @@ else
   echo "✓ ~/.zshrc.local already exists — leaving it untouched."
 fi
 
-# 3. Install Brewfile tooling
+# 3. Clone zsh plugins that aren't Homebrew packages
+FZF_TAB_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
+if [ -d "$FZF_TAB_DIR" ]; then
+  echo "✓ fzf-tab already present."
+else
+  echo "→ Cloning fzf-tab..."
+  git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
+fi
+
+# 4. Install Brewfile tooling
 if command -v brew >/dev/null; then
   echo "→ Installing Brewfile tooling..."
   brew bundle --file="$REPO_DIR/Brewfile"

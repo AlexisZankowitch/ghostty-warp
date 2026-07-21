@@ -24,3 +24,11 @@ It backs up any existing `~/.zshrc` first and is safe to re-run.
 ## Adding tools
 - Shared/portable → edit `zshrc` in this repo (and add the package to `Brewfile`).
 - Only-on-this-machine → edit `~/.zshrc.local`.
+
+## Tab completion (fzf-tab)
+Tab completion uses [fzf-tab](https://github.com/Aloxaf/fzf-tab): plain `<TAB>`
+opens an fzf picker of candidates you can navigate/highlight (Shift-Tab to go
+back). It requires `zstyle ':completion:*' menu no` and must load after
+`compinit` but before the widget-wrapping plugins — the ordering is baked into
+`zshrc`. It's cloned by `install.sh` (not a Homebrew package), and it replaces
+fzf's own `completion.zsh` (`**<TAB>`), which is why that file is not sourced.

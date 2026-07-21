@@ -31,6 +31,7 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [tldr](https://github.com/tldr-pages/tldr): Concise community-maintained cheatsheets for commands.
 - [jq](https://github.com/jqlang/jq): CLI JSON processor for querying and shaping data.
 - [direnv](https://github.com/direnv/direnv): Loads/unloads environment variables per directory via `.envrc`.
+- [fzf-tab](https://github.com/Aloxaf/fzf-tab): Replaces zsh's Tab-completion menu with an fzf picker (navigable, highlighted). Not a Homebrew package — `install.sh` clones it into oh-my-zsh's custom plugins.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
 - Quick usage? Run `tldr <tool>` for a one-page refresher.
 

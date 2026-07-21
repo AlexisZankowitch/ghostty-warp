@@ -16,14 +16,21 @@ source $ZSH/oh-my-zsh.sh
 # Ensure the completion system is loaded (needed by zoxide, fzf, etc.).
 autoload -U compinit && compinit
 
-# interactive menu completion (tab/arrow through candidates)
-zstyle ':completion:*' menu select
+# fzf-tab renders completion in an fzf picker, so disable zsh's native menu
+# (including the one oh-my-zsh sets) — this lets fzf-tab capture the prefix.
+zstyle ':completion:*' menu no
+zstyle -d ':completion:*:*:*:*:*' menu 2>/dev/null
 
-# fzf completion and keybindings
-[ -f /opt/homebrew/opt/fzf/shell/completion.zsh ] && source /opt/homebrew/opt/fzf/shell/completion.zsh
+# fzf keybindings (Ctrl-T, Ctrl-R, Alt-C).
+# Note: fzf-tab supersedes fzf's own completion.zsh (the **<TAB> trigger),
+# so we deliberately do NOT source completion.zsh anymore.
 [ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ] && source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
 
-# zsh plugins
+# fzf-tab: MUST load after compinit, before the widget-wrapping plugins below,
+# and be the last thing to bind Tab. Cloned by install.sh (not a brew package).
+[ -f "${ZSH_CUSTOM:-$ZSH/custom}/plugins/fzf-tab/fzf-tab.plugin.zsh" ] && source "${ZSH_CUSTOM:-$ZSH/custom}/plugins/fzf-tab/fzf-tab.plugin.zsh"
+
+# zsh plugins (must come AFTER fzf-tab, since they wrap ZLE widgets)
 [ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
