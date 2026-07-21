@@ -28,6 +28,7 @@ What’s included:
 - [eza](https://github.com/eza-community/eza): Modern `ls` with git/status, icons, and tree views.
 - [tldr](https://github.com/tldr-pages/tldr): Concise community-maintained cheatsheets for commands.
 - [jq](https://github.com/jqlang/jq): CLI JSON processor for querying and shaping data.
+- [direnv](https://github.com/direnv/direnv): Loads/unloads environment variables per directory via `.envrc`.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
 - Quick usage? Run `tldr <tool>` for a one-page refresher.
 

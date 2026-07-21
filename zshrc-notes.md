@@ -20,6 +20,9 @@ eval "$(atuin init zsh)"
 
 # prompt
 eval "$(starship init zsh)"
+
+# per-directory environment (loads .envrc when you cd in)
+eval "$(direnv hook zsh)"
 ```
 
 You can remove any lines you don’t want; this is the minimal wiring for the packages in the Brewfile.

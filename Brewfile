@@ -31,6 +31,7 @@ brew "bat"                       # Cat with syntax highlighting
 brew "eza"                       # Modern ls replacement
 brew "tldr"                      # Simplified man pages
 brew "jq"                        # JSON processor
+brew "direnv"                    # Per-directory environment variables
 
 # ============================================
 # macOS-specific
