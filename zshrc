@@ -16,6 +16,9 @@ source $ZSH/oh-my-zsh.sh
 # Ensure the completion system is loaded (needed by zoxide, fzf, etc.).
 autoload -U compinit && compinit
 
+# interactive menu completion (tab/arrow through candidates)
+zstyle ':completion:*' menu select
+
 # fzf completion and keybindings
 [ -f /opt/homebrew/opt/fzf/shell/completion.zsh ] && source /opt/homebrew/opt/fzf/shell/completion.zsh
 [ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ] && source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
