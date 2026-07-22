@@ -36,7 +36,6 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [colima](https://github.com/abiosoft/colima): Container runtime for macOS — runs the Docker daemon without Docker Desktop.
 - [docker](https://github.com/docker/cli): Docker CLI; talks to the colima-managed daemon.
 - [docker-compose](https://github.com/docker/compose): Defines and runs multi-container apps via `compose.yaml`.
-- [docker-buildx](https://github.com/docker/buildx): BuildKit-based `docker buildx` builder. After install, link it as a CLI plugin: `mkdir -p ~/.docker/cli-plugins && ln -sfn $(brew --prefix)/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx`.
 - [kubernetes-cli](https://github.com/kubernetes/kubectl): `kubectl`, the Kubernetes CLI.
 - [kustomize](https://github.com/kubernetes-sigs/kustomize): Template-free customization of Kubernetes manifests.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
