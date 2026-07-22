@@ -41,6 +41,9 @@ brew "tree-sitter-cli"           # Tree-sitter CLI (compiles nvim-treesitter par
 brew "colima"                    # Container runtime (Docker daemon on macOS, no Desktop)
 brew "docker"                    # Docker CLI (talks to the colima daemon)
 brew "docker-compose"            # Multi-container orchestration (compose plugin)
+brew "docker-buildx"             # BuildKit-based image builder (docker buildx)
+brew "kubernetes-cli"            # kubectl — Kubernetes CLI
+brew "kustomize"                 # Template-free Kubernetes manifest customization
 
 # ============================================
 # macOS-specific
