@@ -8,6 +8,10 @@
 # --- Shell behaviour ----------------------------------------------------
 bindkey -e                       # emacs keybindings
 
+# Word boundaries for M-backspace / M-f / M-b: stop at / and . so paths are
+# killed segment by segment, but keep - and _ so "mega-budget" is one word.
+WORDCHARS='_-'
+
 # History
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
