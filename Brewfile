@@ -44,6 +44,7 @@ brew "docker"                    # Docker CLI (talks to the colima daemon)
 brew "docker-compose"            # Multi-container orchestration (compose plugin)
 brew "kubernetes-cli"            # kubectl — Kubernetes CLI
 brew "kustomize"                 # Template-free Kubernetes manifest customization
+brew "k9s"                       # Terminal UI for Kubernetes clusters
 
 # ============================================
 # macOS-specific

@@ -39,6 +39,7 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [docker-compose](https://github.com/docker/compose): Defines and runs multi-container apps via `compose.yaml`.
 - [kubernetes-cli](https://github.com/kubernetes/kubectl): `kubectl`, the Kubernetes CLI.
 - [kustomize](https://github.com/kubernetes-sigs/kustomize): Template-free customization of Kubernetes manifests.
+- [k9s](https://github.com/derailed/k9s): Terminal UI to browse and manage Kubernetes clusters.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
 - Quick usage? Run `tldr <tool>` for a one-page refresher.
 
