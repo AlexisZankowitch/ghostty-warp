@@ -38,6 +38,7 @@ brew "tree-sitter-cli"           # Tree-sitter CLI (compiles nvim-treesitter par
 # Containers
 # ============================================
 
+brew "container"                 # Apple's container runtime (lightweight VMs, Apple silicon)
 brew "colima"                    # Container runtime (Docker daemon on macOS, no Desktop)
 brew "docker"                    # Docker CLI (talks to the colima daemon)
 brew "docker-compose"            # Multi-container orchestration (compose plugin)

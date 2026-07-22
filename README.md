@@ -33,6 +33,7 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [direnv](https://github.com/direnv/direnv): Loads/unloads environment variables per directory via `.envrc`.
 - [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter): Tree-sitter CLI, needed by nvim-treesitter to compile parsers.
 - [fzf-tab](https://github.com/Aloxaf/fzf-tab): Replaces zsh's Tab-completion menu with an fzf picker (navigable, highlighted). Not a Homebrew package — `install.sh` clones it into `~/.zsh/plugins/`.
+- [container](https://github.com/apple/container): Apple's container tool — builds/runs OCI containers in lightweight VMs on Apple silicon.
 - [colima](https://github.com/abiosoft/colima): Container runtime for macOS — runs the Docker daemon without Docker Desktop.
 - [docker](https://github.com/docker/cli): Docker CLI; talks to the colima-managed daemon.
 - [docker-compose](https://github.com/docker/compose): Defines and runs multi-container apps via `compose.yaml`.
