@@ -36,6 +36,12 @@ brew "tree-sitter-cli"           # Tree-sitter CLI (compiles nvim-treesitter par
 brew "k6"                        # Load testing tool (Grafana)
 
 # ============================================
+# Databases
+# ============================================
+
+brew "redis"                     # In-memory data store (brew services start redis)
+
+# ============================================
 # Containers
 # ============================================
 
