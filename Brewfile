@@ -33,6 +33,7 @@ brew "tldr"                      # Simplified man pages
 brew "jq"                        # JSON processor
 brew "direnv"                    # Per-directory environment variables
 brew "tree-sitter-cli"           # Tree-sitter CLI (compiles nvim-treesitter parsers)
+brew "k6"                        # Load testing tool (Grafana)
 
 # ============================================
 # Containers
@@ -52,6 +53,9 @@ brew "k9s"                       # Terminal UI for Kubernetes clusters
 
 # Font (for this config)
 cask "font-fira-code-nerd-font"
+
+# Apps
+cask "drawio"                    # draw.io diagramming app
 
 # ============================================
 # Notes
