@@ -3,6 +3,7 @@
 #   - symlink ~/.zshrc -> this repo's tracked zshrc (backing up any existing file)
 #   - seed ~/.zshrc.local for machine-specific settings (if missing)
 #   - install Brewfile tooling
+#   - register Homebrew's Docker CLI plugins (buildx, compose)
 #
 # Safe to re-run: it detects an existing symlink and won't clobber ~/.zshrc.local.
 set -euo pipefail
@@ -52,6 +53,28 @@ if command -v brew >/dev/null; then
   brew bundle --file="$REPO_DIR/Brewfile"
 else
   echo "! Homebrew not found. Install it first: https://brew.sh"
+fi
+
+# 5. Point the Docker CLI at Homebrew's plugin directory
+DOCKER_PLUGIN_DIR="$(brew --prefix 2>/dev/null)/lib/docker/cli-plugins"
+DOCKER_CONFIG_FILE="$HOME/.docker/config.json"
+
+if [ ! -d "$DOCKER_PLUGIN_DIR" ]; then
+  echo "✓ No Homebrew Docker plugins to register — skipping."
+elif ! command -v jq >/dev/null; then
+  echo "! jq not found — add \"$DOCKER_PLUGIN_DIR\" to cliPluginsExtraDirs in $DOCKER_CONFIG_FILE by hand."
+elif [ -f "$DOCKER_CONFIG_FILE" ] && jq -e --arg dir "$DOCKER_PLUGIN_DIR" \
+     '(.cliPluginsExtraDirs // []) | index($dir)' "$DOCKER_CONFIG_FILE" >/dev/null; then
+  echo "✓ Docker CLI already knows about $DOCKER_PLUGIN_DIR."
+else
+  mkdir -p "$(dirname "$DOCKER_CONFIG_FILE")"
+  [ -f "$DOCKER_CONFIG_FILE" ] || echo '{}' > "$DOCKER_CONFIG_FILE"
+  tmp="$(mktemp)"
+  jq --arg dir "$DOCKER_PLUGIN_DIR" \
+    '.cliPluginsExtraDirs = ((.cliPluginsExtraDirs // []) + [$dir])' \
+    "$DOCKER_CONFIG_FILE" > "$tmp"
+  mv "$tmp" "$DOCKER_CONFIG_FILE"
+  echo "✓ Registered $DOCKER_PLUGIN_DIR with the Docker CLI."
 fi
 
 echo "Done. Start a new shell or run: source ~/.zshrc"

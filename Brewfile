@@ -41,6 +41,7 @@ brew "k6"                        # Load testing tool (Grafana)
 
 brew "colima"                    # Container runtime (Docker daemon on macOS, no Desktop)
 brew "docker"                    # Docker CLI (talks to the colima daemon)
+brew "docker-buildx"             # BuildKit-based image builder (docker buildx)
 brew "docker-compose"            # Multi-container orchestration (compose plugin)
 brew "kubernetes-cli"            # kubectl — Kubernetes CLI
 brew "kustomize"                 # Template-free Kubernetes manifest customization
