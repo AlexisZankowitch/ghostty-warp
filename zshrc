@@ -54,3 +54,9 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Machine-specific overrides (not tracked in git).
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# AsyncAPI CLI Autocomplete
+
+ASYNCAPI_AC_ZSH_SETUP_PATH=/Users/a.zankowitch/Library/Caches/@asyncapi/cli/autocomplete/zsh_setup && test -f $ASYNCAPI_AC_ZSH_SETUP_PATH && source $ASYNCAPI_AC_ZSH_SETUP_PATH; # asyncapi autocomplete setup
+
+
