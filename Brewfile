@@ -62,6 +62,7 @@ cask "font-fira-code-nerd-font"
 
 # Apps
 cask "drawio"                    # draw.io diagramming app
+cask "hammerspoon"               # Lua-scriptable macOS automation (see hammerspoon/init.lua)
 
 # ============================================
 # Notes

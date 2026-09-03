@@ -7,6 +7,7 @@ What’s included:
 - `themes/catppuccin-mocha.conf` – theme reference.
 - `fonts/fira-code.conf` – font settings reference.
 - `Brewfile` – shell tooling (fzf/fd, zsh plugins, zoxide, atuin, starship, a few CLI niceties).
+- `hammerspoon/init.lua` – Hammerspoon config; symlinked to `~/.hammerspoon/init.lua` by `install.sh`.
 
 ## Setup
 1) install ghostty [macos installation](https://ghostty.org/docs/install/binary#macos)
@@ -41,7 +42,21 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [kustomize](https://github.com/kubernetes-sigs/kustomize): Template-free customization of Kubernetes manifests.
 - [k9s](https://github.com/derailed/k9s): Terminal UI to browse and manage Kubernetes clusters.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
+- [hammerspoon](https://github.com/Hammerspoon/hammerspoon): Lua-scriptable macOS automation; drives the multi-display focus hotkeys in `hammerspoon/init.lua`.
 - Quick usage? Run `tldr <tool>` for a one-page refresher.
+
+## Hammerspoon
+
+`hammerspoon/init.lua` binds display-switching hotkeys that move both keyboard focus and the mouse pointer:
+
+- `Ctrl+Alt+Cmd+→` → focus the next display
+- `Ctrl+Alt+Cmd+←` → focus the previous display
+
+Each one focuses the frontmost standard window on the target display and parks the pointer in that window's centre, falling back to the centre of the display when it has no windows. With two displays either key just toggles between them.
+
+The config also watches the repo directory and reloads itself when a `.lua` file changes, and loads `hs.ipc` so Hammerspoon can be driven from the shell (`hs -c 'hs.reload()'`).
+
+One-time manual step: Hammerspoon needs **Accessibility** permission (System Settings → Privacy & Security → Accessibility → enable Hammerspoon), then click the menu-bar icon → Reload Config. Without it the hotkeys register but cannot focus windows or move the pointer.
 
 ## zsh configuration
 See `zshrc-notes.md` for the small block to add to your `~/.zshrc` if you want the shell tooling enabled.
