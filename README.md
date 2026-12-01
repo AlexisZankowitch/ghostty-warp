@@ -7,7 +7,6 @@ What’s included:
 - `themes/catppuccin-mocha.conf` – theme reference.
 - `fonts/fira-code.conf` – font settings reference.
 - `Brewfile` – shell tooling (fzf/fd, zsh plugins, zoxide, atuin, starship, a few CLI niceties).
-- `hammerspoon/init.lua` – Hammerspoon config (display-switch hotkeys + window/Safari-tab switcher); symlinked to `~/.hammerspoon/init.lua` by `install.sh`.
 
 ## Setup
 1) install ghostty [macos installation](https://ghostty.org/docs/install/binary#macos)
@@ -42,43 +41,7 @@ The bootstrap is safe to re-run and backs up any existing `~/.zshrc` before link
 - [kustomize](https://github.com/kubernetes-sigs/kustomize): Template-free customization of Kubernetes manifests.
 - [k9s](https://github.com/derailed/k9s): Terminal UI to browse and manage Kubernetes clusters.
 - [font-fira-code-nerd-font](https://github.com/ryanoasis/nerd-fonts): Fira Code with Nerd Font glyphs for prompt/icons.
-- [hammerspoon](https://github.com/Hammerspoon/hammerspoon): Lua-scriptable macOS automation; drives the multi-display focus hotkeys and the window/tab switcher in `hammerspoon/init.lua`.
 - Quick usage? Run `tldr <tool>` for a one-page refresher.
-
-## Hammerspoon
-
-`hammerspoon/init.lua` is symlinked to `~/.hammerspoon/init.lua` by `install.sh`.
-
-### Display switching
-
-- `Ctrl+Alt+Cmd+→` → focus the next display
-- `Ctrl+Alt+Cmd+←` → focus the previous display
-
-Each one focuses the frontmost standard window on the target display and parks the pointer in that window's centre, falling back to the centre of the display when it has no windows. With two displays either key just toggles between them.
-
-### Window switcher
-
-- `Ctrl+Alt+Cmd+Space` → open a Spotlight-style picker over every open window, plus every Safari tab
-
-Type to filter, `↑`/`↓` to move, `Enter` to jump, `Esc` to dismiss. Pressing the hotkey again while the picker is open closes it.
-
-Matching is word-oriented rather than fuzzy, the same way [Swhostter](https://github.com/AlexisZankowitch/swhostter) does it: the query is split on whitespace and every term must appear as a contiguous run in the window title, the app name, or the display name — but the terms may land in different fields, so `ghostty local` finds the Ghostty window titled *Local testing* and `grafana dash` finds the Grafana dashboard tab. Matches are ranked, favouring hits that start a word.
-
-Windows come from `hs.window.filter`, which keeps an event-driven cache, so the list spans all displays, all Mission Control Spaces, all Stage Manager sets, and minimized windows (selecting one un-minimizes it). Safari tabs are enumerated over AppleScript on each invocation (~100 ms); when that succeeds, Safari's windows are dropped from the window list so tabs aren't listed twice. If Safari isn't running the tab section is simply empty — the picker never launches it.
-
-Selecting a window activates its app, focuses the window, and moves the pointer to its centre; selecting a tab makes it the current tab, raises its window, and activates Safari. In both cases macOS follows along to the right Space or Stage Manager set.
-
-It also replaces the idea of cycling within the current Stage Manager set, which is not implementable: set membership lives in private WindowServer state with no public API, and off-stage windows report ordinary on-screen frames, so they can't be told apart geometrically either.
-
-### Notes
-
-The config watches the repo directory and reloads itself when a `.lua` file changes, and loads `hs.ipc` so Hammerspoon can be driven from the shell (`hs -c 'hs.reload()'`).
-
-One-time manual steps:
-- **Accessibility** permission (System Settings → Privacy & Security → Accessibility → enable Hammerspoon), then click the menu-bar icon → Reload Config. Without it the hotkeys register but cannot enumerate windows, focus them, or move the pointer — the config warns on load when it's missing.
-- **Automation** permission for Safari, which macOS prompts for the first time the picker lists tabs.
-
-To change a hotkey, edit the `hs.hotkey.bind` calls at the bottom of each section; `hotkeyModifiers` at the top of the file is shared by all of them.
 
 ## zsh configuration
 See `zshrc-notes.md` for the small block to add to your `~/.zshrc` if you want the shell tooling enabled.

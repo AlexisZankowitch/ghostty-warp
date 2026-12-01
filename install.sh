@@ -2,7 +2,6 @@
 # Bootstrap this config on a machine:
 #   - symlink ~/.zshrc -> this repo's tracked zshrc (backing up any existing file)
 #   - seed ~/.zshrc.local for machine-specific settings (if missing)
-#   - symlink ~/.hammerspoon/init.lua -> this repo's tracked Hammerspoon config
 #   - install Brewfile tooling
 #   - register Homebrew's Docker CLI plugins (buildx, compose)
 #
@@ -48,24 +47,7 @@ else
   git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
 fi
 
-# 4. Symlink ~/.hammerspoon/init.lua -> repo/hammerspoon/init.lua
-hammerspoon_target="$HOME/.hammerspoon/init.lua"
-hammerspoon_source="$REPO_DIR/hammerspoon/init.lua"
-
-if [ -L "$hammerspoon_target" ] && [ "$(readlink "$hammerspoon_target")" = "$hammerspoon_source" ]; then
-  echo "✓ ~/.hammerspoon/init.lua already links to the repo."
-else
-  mkdir -p "$(dirname "$hammerspoon_target")"
-  if [ -e "$hammerspoon_target" ] || [ -L "$hammerspoon_target" ]; then
-    backup="$hammerspoon_target.backup.$(date +%Y%m%d%H%M%S)"
-    echo "→ Backing up existing ~/.hammerspoon/init.lua to $backup"
-    mv "$hammerspoon_target" "$backup"
-  fi
-  ln -s "$hammerspoon_source" "$hammerspoon_target"
-  echo "✓ Linked ~/.hammerspoon/init.lua -> $hammerspoon_source"
-fi
-
-# 5. Install Brewfile tooling
+# 4. Install Brewfile tooling
 if command -v brew >/dev/null; then
   echo "→ Installing Brewfile tooling..."
   brew bundle --file="$REPO_DIR/Brewfile"
@@ -73,7 +55,7 @@ else
   echo "! Homebrew not found. Install it first: https://brew.sh"
 fi
 
-# 6. Point the Docker CLI at Homebrew's plugin directory
+# 5. Point the Docker CLI at Homebrew's plugin directory
 DOCKER_PLUGIN_DIR="$(brew --prefix 2>/dev/null)/lib/docker/cli-plugins"
 DOCKER_CONFIG_FILE="$HOME/.docker/config.json"
 
