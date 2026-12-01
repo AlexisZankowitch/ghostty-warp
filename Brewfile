@@ -61,6 +61,7 @@ brew "k9s"                       # Terminal UI for Kubernetes clusters
 cask "font-fira-code-nerd-font"
 
 # Apps
+cask "claude-code@latest"        # Claude Code CLI (latest release channel)
 cask "drawio"                    # draw.io diagramming app
 cask "hammerspoon"               # Lua-scriptable macOS automation (see hammerspoon/init.lua)
 
